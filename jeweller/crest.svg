@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="47" viewBox="0 0 186 47">
+  <defs>
+    <linearGradient id="foil" x2=".2" y2="1">
+      <stop stop-color="#fff2c6"/><stop offset=".46" stop-color="#d4ad6e"/><stop offset=".86" stop-color="#f7db99"/><stop offset="1" stop-color="#956d43"/>
+    </linearGradient>
+    <g id="wing" fill="none" stroke="url(#foil)" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M82 30C74 26 69 14 60 11C52 9 41 13 35 7C39 14 48 18 55 20C62 23 61 29 58 32C65 29 72 31 77 35L82 30Z" fill="#d4af6e" fill-opacity=".13" stroke-width="1.35"/>
+      <path d="M39 11C51 19 61 9 78 31M57 20Q65 21 75 30M60 30Q64 26 63 22M74 33L77 30"/>
+      <path d="M44 20C38 16 31 18 27 14Q31 20 44 20ZM54 26C50 21 45 23 42 21C44 25 49 27 54 26Z" fill="url(#foil)" stroke="none"/>
+      <path d="M70 37C55 33 49 43 33 33C29 30 25 29 19 29M32 32L39 32" opacity=".82"/>
+      <path d="M17 29L10 28L4 29L10 30Z M21 18L20 22L17 23L20 24L21 28L22 24L25 23L22 22Z" fill="#ebcd8f" stroke="none"/>
+      <circle cx="31" cy="25" r="1.2" fill="#ead093" stroke="none"/><circle cx="67" cy="6" r="1.2" stroke="#e6ba7a"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(186 0) scale(-1 1)"/>
+  <g fill="#eed08e">
+    <path d="M93 1L94.5 8 100 10 94.5 11.5 93 18 91.5 11.5 86 10 91.5 8Z"/>
+    <circle cx="80" cy="14" r="1.4"/><circle cx="106" cy="14" r="1.4"/>
+  </g>
+  <path fill="#844563" d="M93 42L80 25 86 19H100L106 25Z"/>
+  <path fill="#eca7ab" d="M80 25L86 19 89 25 93 42Z"/>
+  <path fill="#d68191" d="M89 25L97 25 93 42Z"/>
+  <path fill="#ffdec0" d="M86 19L100 19 97 25 89 25Z"/>
+  <path stroke="url(#foil)" stroke-width="1.25" fill="none" d="M93 42L80 25 86 19H100L106 25 93 42ZM80 25H106M86 19L89 25 93 42 97 25 100 19"/>
+</svg>

@@ -1,0 +1,14 @@
+宝石米缸 · 石子录音
+
+手指拨动石子
+“pebbles.wav” by Turtlemandan
+https://freesound.org/people/Turtlemandan/sounds/362407/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+
+石子落在另一把石子上
+“ROCKMvmt_Picking up smooth pebbles and dropping them” by dhi67540
+https://freesound.org/people/dhi67540/sounds/822740/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+
+从两段实录中各截取八个片段，转为单声道，调整均衡、音量和首尾淡化。
+播放时按手指动作选取片段并微调速度。
