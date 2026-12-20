@@ -2,6 +2,7 @@
 import * as THREE from './vendor/three.module.js';
 import { tableReflection, ringRadius } from './gem-glare.js';
 import { gemPile, inside, sides } from './gem-pile.js';
+import { gemSound } from './gem-sound.js';
 import { cutGlass } from './gem-crystal.js';
 import { velvetPad, deskLevel } from './gem-velvet.js';
 import {defaults, gemCount, makeMixer, sizeRange, validMix} from './gem-mix.js';
@@ -1098,7 +1099,8 @@ export function makeGemBowl(scene,uniforms,deskFrame,candle,phone=false){
     },
     finger,
     release(dropped){jewels.release();if(dropped)sound.finish();},
-    sound:sound.enable,setMix:jewels.setMix,glintAt:jewels.glintAt,
+    sound:sound.enable,pauseSound:sound.pause,
+    setMix:jewels.setMix,glintAt:jewels.glintAt,
     mount(stage){
       U.onVelvet.value=stage!==scene;
       stage.add(root);
@@ -1106,100 +1108,5 @@ export function makeGemBowl(scene,uniforms,deskFrame,candle,phone=false){
     },
     needsDraw:jewels.needsDraw,
     prepare:jewels.sync,update:jewels.update
-  };
-}
-
-// Real hand-rolled and falling pebbles. See sounds/pebbles.txt for the
-// two recordings, their licences and the edits made to the samples.
-function gemSound(){
-  const url=new URL('./sounds/pebbles.wav',import.meta.url);
-  const last=[-1,-1,-1,-1];
-  let ctx,level,file,decoded,enabled=true,held=false,gesture=0;
-  let sx,sz,travel,previous,next,distance;
-
-  // Fetch only when approaching the bowl. Start Web Audio on a real touch.
-  function preload(){
-    if(!enabled||file)return;
-    file=fetch(url).then(r=>{
-      if(!r.ok)throw Error('Pebbles: '+r.status);
-      return r.arrayBuffer();
-    }).catch(()=>{file=null;return null;});
-  }
-  function wake(){
-    const Audio=window.AudioContext||window.webkitAudioContext;
-    if(!Audio)return false;
-    if(!ctx){
-      ctx=new Audio();
-      level=ctx.createGain();
-      level.connect(ctx.destination);
-    }
-    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-    if(!decoded){
-      preload();
-      decoded=file.then(data=>data&&ctx.decodeAudioData(data)).catch(()=>null).then(buf=>{
-        if(!buf){file=decoded=null;}
-        return buf;
-      });
-    }
-    return true;
-  }
-  // Four 200 ms slots per gesture. Keep the naturally irregular little
-  // impacts within a take together, and don't repeat the last take.
-  function play(group,when){
-    // A failed decode can clear the promise partway through a gesture.
-    if(!decoded)return;
-    const id=gesture;
-    let take=Math.floor(Math.random()*(last[group]<0?4:3));
-    if(last[group]>=0&&take>=last[group])take++;
-    last[group]=take;
-    decoded.then(buf=>{
-      if(!buf||id!==gesture||!enabled||document.hidden)return;
-      const source=ctx.createBufferSource();
-      source.buffer=buf;
-      source.playbackRate.value=.91+.10*Math.random();
-      source.connect(level);
-      source.start(Math.max(when,ctx.currentTime),.2*(group*4+take),.2);
-    });
-  }
-  return {
-    preload,
-    enable(on){
-      enabled=on;
-      if(!on){held=false;gesture++;}
-      if(level)level.gain.value=+on;
-    },
-    sweep(x,z,begin){
-      if(!enabled)return;
-      if(begin){
-        try{if(!wake())return;}catch{return;}
-        gesture++;
-        held=true;
-        previous=ctx.currentTime;
-        play(0,previous);
-        next=previous+.122;
-        distance=.035;
-        travel=0;
-      }else{
-        if(!held)return;
-        const step=Math.hypot(x-sx,z-sz);
-        travel+=step;
-        const now=ctx.currentTime;
-        if(step>.0001&&travel>=distance&&now>=next){
-          const fast=travel/(now-previous)>.42;
-          play(fast?2:1,now);
-          previous=now;
-          next=now+(fast ? .091 : .071)+Math.random()*.049;
-          distance=.023+Math.random()*.018;
-          travel=0;
-        }
-      }
-      sx=x;sz=z;
-    },
-    finish(){
-      if(!held||!enabled||document.hidden)return;
-      held=false;
-      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-      play(3,Math.max(ctx.currentTime+.028,next+.016));
-    }
   };
 }

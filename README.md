@@ -11,6 +11,7 @@
 初次打开是简体中文。点左上角的地球可以切换到日本語或 English。
 
 - 在碗里拖动手指或鼠标，听钻石相碰的声音。拖动菱形滑块改变视角，点右边的碗回到 42°。
+- 点小喇叭可以静音。重新打开时会响一声，方便试听。切回页面后，再拨一下钻石就能继续听。
 - 点下方的研钵打开手帖。顶端有五款碗，试试看冰川纹和冰裂纹有什么不同。
 - 在「配色」里点颜色名可以换色和切工，拖动滑块改变颗粒大小或各色比例。想碰运气就掷骰子。
 - 在「光线」里选光源、转动光线，点「寻找火彩」试试。在「配方本」里给喜欢的配方起名、保存或删除。
@@ -20,11 +21,14 @@
 ## 遊び方
 
 左上の地球マークで「日本語」を選べます。指やマウスでダイヤをかき混ぜてみてください。菱形のつまみで角度を変えられます。
+スピーカーのマークで音を消せます。音をオンに戻すと、カチッと一度鳴ります。ページに戻ったら、もう一度ダイヤに触れてみてください。
 乳鉢を押すと手帖が開きます。色やカットを選び、灯りを回して、お気に入りの組み合わせを「調合帳」に残しましょう。
 
 ## How to play
 
 Select **English** from the globe at the top left. Drag through the diamonds to hear them click. Move the diamond slider to change the viewing angle. The mortar opens the workshop, where you can switch bowls, mix colors, choose cuts and rotate the light. Try **Find fire** to catch a flash. Recipes stay in this browser.
+
+Tap the speaker to mute. Turn it back on to hear a single click. When you return to the page, touch the diamonds to resume.
 
 ## 本地运行和部署
 
@@ -45,7 +49,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 三种界面语言的文案见 [language.js](./jeweller/language.js)，授权页的说明见 [credits.html](./credits.html)。想动手改一改，可以从 [配色、大小和比例](./gem-mix.js)、[预设配方](./jeweller/workshop.js) 或 [窗光与烛光](./lighting.js) 开始。
 
-修改配方或堆叠逻辑后，可以用 Node.js 24 运行 `node --test tests/*.test.mjs`，检查翻译、比例、存档和碗的边界。
+可以用 Node.js 24 运行 `node --test tests/*.test.mjs`，检查翻译、比例、存档、碗的边界和声音恢复逻辑。
 
 ## 许可与致谢
 

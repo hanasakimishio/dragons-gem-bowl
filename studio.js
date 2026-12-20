@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import * as THREE from './vendor/three.module.js';
-import {makeGemBowl} from './gem-bowl.js';
+import {makeGemBowl} from './gem-bowl.js?v=audio2';
 import {skylight} from './lighting.js';
 import {velour} from './jeweller/velour.js';
 import {createWorkshop} from './jeweller/workshop.js';
@@ -184,9 +184,14 @@ function start() {
     draw();
     handle=requestAnimationFrame(frame);
   }
+  function leaveBowl(){
+    liftFinger();
+    bowl.pauseSound();
+  }
+  window.addEventListener('pagehide',leaveBowl);
   document.addEventListener('visibilitychange',()=>{
     cancelAnimationFrame(handle);
-    if(document.hidden)liftFinger();
+    if(document.hidden)leaveBowl();
     else {previous=performance.now();handle=requestAnimationFrame(frame);}
   });
   canvas.addEventListener('webglcontextlost',event=>{

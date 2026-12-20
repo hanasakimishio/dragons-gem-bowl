@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="./jeweller/crest.svg">
   <link rel="modulepreload" href="./jeweller/language.js">
   <link rel="modulepreload" href="./vendor/three.module.js">
-  <link rel="modulepreload" href="./studio.js">
+  <link rel="modulepreload" href="./studio.js?v=audio2">
   <link rel="license" href="./LICENSE">
   <link rel="stylesheet" href="./jeweller/workshop.css">
   <link rel="stylesheet" href="./jeweller/studio.css">
@@ -113,7 +113,7 @@
         document.getElementById('credits').search='lang='+locale;
         studio?.translate();
       });
-      studio=await import('./studio.js');
+      studio=await import('./studio.js?v=audio2');
     } catch(error) {
       console.error(error);
       notice.dataset.text='loadError';
