@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import {adjust,defaults,gemCount,lights,palette,readMix,shades,sizeRange} from '../gem-mix.js';
 import {cabinet,faces,icon,jewel} from './cabinet.js';
+import {locale,words as t,say} from './language.js';
 
 const key='dragons-gem-bowl.recipes.v1';
 function recipe(ids,weights,light,angle,cut=1){
   return {...defaults(),...palette(ids,weights,cut),light,angle};
 }
 const presets=[
-  {id:'hoard',name:'竜のとっておき',mix:defaults()},
-  {id:'moon',name:'桜と月明かり',mix:recipe([4,1,2,3],[23,34,33,10],0,36,0)},
-  {id:'candy',name:'星屑糖',mix:recipe([0,1,2,8],[35,28,22,15],2,36)}
+  {id:'hoard',mix:defaults()},
+  {id:'moon',mix:recipe([4,1,2,3],[23,34,33,10],0,36,0)},
+  {id:'candy',mix:recipe([0,1,2,8],[35,28,22,15],2,36)}
 ];
 function surprise(){
   const pick=n=>Math.floor(Math.random()*n);
@@ -40,18 +41,23 @@ export function createWorkshop(tray,onMix,{glintAt}){
     }
   }catch{/* Private browsing can still play for the duration of this page. */}
   const current=()=>mix.stones[editing];
-  const tone=color=>shades.find(([,c])=>c===color)?.[0]||'調色';
-  function tell(text){
+  const tone=color=>t.shades[shades.indexOf(color)]||t.custom;
+  function clearNotice(){
     const node=get('message');
-    node.textContent=text;
+    delete node.dataset.text;
+    node.textContent='';
+  }
+  function tell(key){
+    const node=get('message');
+    say(node,key);
     clearTimeout(notice);
-    notice=setTimeout(()=>node.textContent='',2100);
+    notice=setTimeout(clearNotice,2100);
   }
   function store(){
     try{
       localStorage.setItem(key,JSON.stringify({mix,book,removedPresets}));
       return true;
-    }catch{tell('保存できませんでした。このまま調合は続けられます。');return false;}
+    }catch{tell('storageError');return false;}
   }
   function remember(snapshot=mix){
     history.push({mix:structuredClone(snapshot),book,removedPresets});
@@ -70,7 +76,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
     get('paint').value=s.color;
     get('tint').style.setProperty('--jewel',s.color);
     get('choice').textContent=tone(s.color);
-    each('id',(b,id)=>press(b,shades[id][1]===s.color));
+    each('id',(b,id)=>press(b,shades[id]===s.color));
     each('cut',(b,cut)=>press(b,+cut===s.cut));
   }
   function range(id,value,text,color,disabled=false){
@@ -83,22 +89,28 @@ export function createWorkshop(tray,onMix,{glintAt}){
     el.nextElementSibling.textContent=text;
     el.setAttribute('aria-valuetext',text);
   }
+  function updateColors(){
+    get('stoneCount').textContent=t.count(gemCount(mix.size).toLocaleString(t.lang));
+    get('resetSize').disabled=mix.size===sizeRange.max;
+    each('edit',(el,key)=>{
+      const s=mix.stones[+key],name=tone(s.color);
+      const signature=[locale,s.color,s.cut].join();
+      if(el.dataset.last!==signature){
+        el.dataset.last=signature;
+        el.innerHTML=jewel(s.color,s.cut)+'<span>'+name+'</span><i></i>';
+        el.title=t.edit;
+        el.setAttribute('aria-label',t.editSlot(+key+1,name));
+        get('part'+key).setAttribute('aria-label',t.weight(+key+1,name));
+      }
+    });
+  }
   function refresh(){
     onMix(mix);
     get('rewind').disabled=!history.length;
     range('size',mix.size,mix.size+'%','#99bea5');
-    get('stoneCount').textContent='ダイヤ '+gemCount(mix.size).toLocaleString('ja-JP')+' 粒';
-    get('resetSize').disabled=mix.size===sizeRange.max;
-    each('edit',(el,key)=>{
-      const s=mix.stones[+key],name=tone(s.color);
-      const signature=[s.color,s.cut].join();
-      if(el.dataset.last!==signature){
-        el.dataset.last=signature;
-        el.innerHTML=jewel(s.color,s.cut)+'<span>'+name+'</span><i></i>';
-        el.title='色とカットを選ぶ';
-        el.setAttribute('aria-label',(+key+1)+'色目、'+name+'の色とカットを選ぶ');
-        get('part'+key).setAttribute('aria-label',(+key+1)+'色目、'+name+'の割合');
-      }
+    updateColors();
+    each('edit',(_,key)=>{
+      const s=mix.stones[+key];
       const value=mix.weights[key];
       range('part'+key,value,value+'%',s.color);
     });
@@ -109,7 +121,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
     sweep.disabled=!mix.light||mix.power===0;
     find.hidden=sweep.disabled;
     get('lampInfo').hidden=!find.hidden;
-    get('lampInfo').textContent=mix.light?'明るさを上げてね':'窓の光だけ';
+    say(get('lampInfo'),mix.light?'moreLight':'windowOnly');
     if(tab==='choose')picker();
   }
 
@@ -129,8 +141,8 @@ export function createWorkshop(tray,onMix,{glintAt}){
     cancelAnimationFrame(run);
     run=0;
     preview=null;
-    sweepLabel.textContent='光を回す';
-    findLabel.textContent='輝きを探す';
+    say(sweepLabel,'sweep');
+    say(findLabel,'find');
     onMix(mix);
     range('angle',mix.angle,mix.angle+'°');
   }
@@ -143,7 +155,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
     }
     const from=mix.angle;
     let last=performance.now(),travel=0,speed=.043;
-    sweepLabel.textContent='ここで止める';
+    say(sweepLabel,'stop');
     function step(now){
       const dt=Math.min(55,Math.max(0,now-last));
       last=now;
@@ -165,8 +177,8 @@ export function createWorkshop(tray,onMix,{glintAt}){
   find.onclick=()=>{
     cancelAnimationFrame(run);
     const from=preview??mix.angle;
-    sweepLabel.textContent='ここで止める';
-    findLabel.textContent='探し中…';
+    say(sweepLabel,'stop');
+    say(findLabel,'searching');
     // Search a few directions per frame on a separate copy of the light.
     // The camera, stones, cut and elevation are always the current ones.
     let offset=12,best=0,distance=0;
@@ -187,7 +199,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
       if(coarse)for(let i=coarse-2;i<=coarse+3;i++)sample(i);
       if(best<threshold*.3){
         stopSweep();
-        tell('仰角を変えるか、ダイヤを少し動かしてみてね');
+        tell('noGlint');
         return;
       }
       // Approach the chosen angle over the last few degrees so the eye
@@ -200,8 +212,8 @@ export function createWorkshop(tray,onMix,{glintAt}){
         showAngle((from+distance-remaining+360)%360);
         if(t<1){run=requestAnimationFrame(settle);return;}
         run=0;
-        findLabel.textContent='次の輝き';
-        sweepLabel.textContent='ここに決定';
+        say(findLabel,'again');
+        say(sweepLabel,'keep');
       }
       run=requestAnimationFrame(settle);
     }
@@ -220,7 +232,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
     stopSweep();
     if(!history.length)return;
     ({mix,book,removedPresets}=history.pop());
-    get('message').textContent='';
+    clearNotice();
     if(tab==='journal')pages();
     refresh();
     store();
@@ -237,7 +249,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
     panel('mix');
     if(!event.detail)tray.querySelector('[data-edit="'+editing+'"]').focus({preventScroll:true});
   };
-  each('id',(b,i)=>b.onclick=()=>edit(()=>current().color=shades[i][1]));
+  each('id',(b,i)=>b.onclick=()=>edit(()=>current().color=shades[i]));
   each('cut',(b,i)=>b.onclick=()=>edit(()=>current().cut=+i));
   each('source',(b,i)=>b.onclick=()=>edit(()=>mix.light=+i));
   get('resetLight').onclick=()=>edit(()=>{
@@ -267,7 +279,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
     const available=presets.filter(p=>!removedPresets.includes(p.id));
     if(!book.length&&!available.length){
       const blank=document.createElement('p');
-      blank.textContent='好きな配色ができたら、ここに記しておこう。';
+      blank.textContent=t.empty;
       list.append(blank);
     }
     for(const entry of [...book,...available]){
@@ -275,8 +287,9 @@ export function createWorkshop(tray,onMix,{glintAt}){
       const apply=document.createElement('button');
       apply.className='recipe';
       apply.innerHTML='<span class="samples">'+faces(entry.mix)+'</span><b></b><small>'+
-        icon(['window','sun','spot'][entry.mix.light])+lights[entry.mix.light]+'</small>';
-      apply.querySelector('b').textContent=entry.name;
+        icon(lights[entry.mix.light])+t.sources[entry.mix.light]+'</small>';
+      const name=entry.id?t.presets[entry.id]:entry.name;
+      apply.querySelector('b').textContent=name;
       apply.onclick=()=>{
         // Saved recipes recall their size. Built-in palettes keep the ruler.
         edit(()=>{
@@ -286,7 +299,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
         panel('mix');
       };
       const remove=document.createElement('button');
-      remove.setAttribute('aria-label','調合帳から削除 '+entry.name);
+      remove.setAttribute('aria-label',t.remove+' '+name);
       remove.innerHTML=icon('cross');
       remove.onclick=()=>{
         remember();
@@ -294,7 +307,7 @@ export function createWorkshop(tray,onMix,{glintAt}){
         else book=book.filter(item=>item!==entry);
         pages();
         get('rewind').disabled=false;
-        if(store())tell('削除しました。「ひとつ戻す」で元に戻せます。');
+        if(store())tell('removed');
       };
       row.append(apply,remove);
       list.append(row);
@@ -302,18 +315,23 @@ export function createWorkshop(tray,onMix,{glintAt}){
   }
   get('saveRecipe').onsubmit=e=>{
     e.preventDefault();
-    const field=get('recipeName'),name=field.value.trim()||'お気に入り '+(book.length+1);
+    const field=get('recipeName'),name=field.value.trim()||t.favorite+' '+(book.length+1);
     remember();
     book=[{name,mix:structuredClone(mix)},...book];
     field.value='';
     get('rewind').disabled=false;
     pages();
     get('pages').scrollTop=0;
-    if(store())tell('この端末の調合帳に記しました');
+    if(store())tell('saved');
   };
   panel('mix');
   return {
     refresh,close:stopSweep,
+    translate(){
+      updateColors();
+      if(tab==='choose')picker();
+      if(tab==='journal')pages();
+    },
     open(name='mix'){panel(name);refresh();},
     back(){
       if(tab==='mix')return false;

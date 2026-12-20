@@ -5,6 +5,10 @@ import {skylight} from './lighting.js';
 import {velour} from './jeweller/velour.js';
 import {createWorkshop} from './jeweller/workshop.js';
 
+import {words,translate as localize,say} from './jeweller/language.js';
+
+export let translate=()=>{};
+
 // The palette and the facet shader both work in display RGB.
 THREE.ColorManagement.enabled=false;
 
@@ -29,6 +33,7 @@ function start() {
   studio.add(cloth);
   bowl.mount(studio);
   const workshop=createWorkshop(tray,bowl.setMix,{glintAt:a=>bowl.glintAt(camera,a)});
+  localize(tray);
   const closeTray=get('closeTray');
   const bowls=[...tray.querySelectorAll('[data-bowl]')], swap=get('swapBowl');
   let selected=0, night=false, audible=true, dirty=true;
@@ -60,13 +65,17 @@ function start() {
     canvas.addEventListener(name,liftFinger);
   window.addEventListener('blur',liftFinger);
 
+  function labelBowl(i) {
+    const current=bowls[i], next=bowls[(i+1)%bowls.length];
+    swap.querySelector('span').textContent=current.title;
+    swap.title=words.next(next.title);
+    swap.setAttribute('aria-label',words.current(current.title,swap.title));
+  }
   function choose(i,save=true) {
     selected=i;
-    const current=bowls[i], next=bowls[(i+1)%bowls.length];
+    const current=bowls[i];
     for(const b of bowls)press(b,b===current);
-    swap.querySelector('span').textContent=current.title;
-    swap.title=next.title+'に替える';
-    swap.setAttribute('aria-label','今の器は'+current.title+'。'+swap.title);
+    labelBowl(i);
     bowl.setBowl(current.dataset.bowl);
     reframe();
     if(save)try{localStorage.setItem('dragons-gem-bowl.vessel',current.dataset.bowl);}catch{}
@@ -82,7 +91,7 @@ function start() {
 
   function relight() {
     document.body.classList.toggle('night',night);
-    light.setAttribute('aria-label',night?'昼にする':'夜にする');
+    light.setAttribute('aria-label',night?words.day:words.night);
     cloth.material.uniforms.night.value=+night;
     U.uNight.value=+night;
     U.uLamp.value[0].w=night ? 1 : 0;
@@ -94,7 +103,7 @@ function start() {
   function reframe() {
     const tilt=angle.valueAsNumber;
     degrees.textContent=tilt+'°';
-    angle.setAttribute('aria-valuetext',tilt+' 度');
+    angle.setAttribute('aria-valuetext',words.degrees(tilt));
     angle.parentElement.style.setProperty('--tilt',(tilt-side)/(top-side)*100+'%');
     for(const b of looks)press(b,tilt===(b.dataset.look==='top'?normal:side));
     const shot=bowl.shot(tilt);
@@ -144,6 +153,12 @@ function start() {
     reframe();
   }
 
+  translate=()=>{
+    labelBowl(selected);
+    angle.setAttribute('aria-valuetext',words.degrees(angle.valueAsNumber));
+    light.setAttribute('aria-label',night?words.day:words.night);
+    workshop.translate();
+  };
   angle.oninput=reframe;
   for(const b of looks)b.onclick=()=>{angle.value=b.dataset.look==='top'?normal:side;reframe();};
   blend.onclick=event=>{mix(true);if(!event.detail)swap.focus({preventScroll:true});};
@@ -176,7 +191,7 @@ function start() {
   });
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
-    get('notice').textContent='描画を再開しています…';
+    say(get('notice'),'restoring');
     get('notice').hidden=false;
   });
   canvas.addEventListener('webglcontextrestored',()=>location.reload());
@@ -188,5 +203,5 @@ function start() {
 try {start();}
 catch(error) {
   console.error(error);
-  get('notice').textContent='表示できませんでした。WebGL 2 に対応したブラウザで、ページを再読み込みしてください。';
+  say(get('notice'),'webglError');
 }

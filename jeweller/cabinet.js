@@ -65,19 +65,19 @@ export function faces({weights,stones}){
 // Small brass impressions in the same order as the bowls on the shelf.
 // Each engraving keeps a feature that is visible in the glass itself.
 const vessels=[
-  ['wings','竜の翼','M12 20 8 15l4-4 4 4zM8 16Q3 15 1 5q4 0 9 5M16 16q5-1 7-11-4 0-9 5M3 10l4 2m14-2-4 2M10 21h4'],
-  ['ice','氷晶','M2 8h20l-3.5 8-6.5 3-6.5-3zM6 8l6 11 6-11m-12.5 8 6.5-8 6.5 8M8 20h8'],
-  ['glacier','氷河','M2 7h20q-1 9-10 11Q3 16 2 7Zm5 1c6 3-4 4 3 9m2-9c5 3-4 6 1 9m4-9c5 4-4 5-1 8M9 18v2h6v-2'],
-  ['crackle','氷裂紋','M2 7h20q-1 10-10 11Q3 17 2 7Zm4.5 0 3 4-2.5 5m2.5-5L14 9l3 4-4.5 5M14 9l1.5-2m1.5 6 4-1M9 18l-1 2h8l-1-2'],
-  ['star','星菱','M2 7h20Q20 17 12 18 4 17 2 7ZM12 4v15m-7-8h14M8 7l8 8m0-8-8 8m1 3-1 2h8l-1-2']
+  ['wings','M12 20 8 15l4-4 4 4zM8 16Q3 15 1 5q4 0 9 5M16 16q5-1 7-11-4 0-9 5M3 10l4 2m14-2-4 2M10 21h4'],
+  ['ice','M2 8h20l-3.5 8-6.5 3-6.5-3zM6 8l6 11 6-11m-12.5 8 6.5-8 6.5 8M8 20h8'],
+  ['glacier','M2 7h20q-1 9-10 11Q3 16 2 7Zm5 1c6 3-4 4 3 9m2-9c5 3-4 6 1 9m4-9c5 4-4 5-1 8M9 18v2h6v-2'],
+  ['crackle','M2 7h20q-1 10-10 11Q3 17 2 7Zm4.5 0 3 4-2.5 5m2.5-5L14 9l3 4-4.5 5M14 9l1.5-2m1.5 6 4-1M9 18l-1 2h8l-1-2'],
+  ['star','M2 7h20Q20 17 12 18 4 17 2 7ZM12 4v15m-7-8h14M8 7l8 8m0-8-8 8m1 3-1 2h8l-1-2']
 ];
 const shelf=`<div class="vessels">
   <button id="swapBowl" type="button"><span></span>${icon('bowl')}</button>
-  <div class="stamps" role="group" aria-label="器を選ぶ">
-    ${vessels.map(([id,name,path])=>`<button type="button" data-bowl="${id}" title="${name}" aria-label="${name}">
+  <div class="stamps" role="group" data-label="vessel">
+    ${vessels.map(([id,path],i)=>`<button type="button" data-bowl="${id}" data-tip="bowls.${i}" data-label="bowls.${i}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`).join('')}
   </div>
-  <button id="closeTray" type="button" aria-label="調合の手帖を閉じる">${icon('cross')}</button>
+  <button id="closeTray" type="button" data-label="closeTray">${icon('cross')}</button>
 </div>`;
 
 // The ink, folded ribbon and ochre stops use the licence's drawing scale.
@@ -100,9 +100,9 @@ const scale=`<svg class="scale" viewBox="0 0 180 26" preserveAspectRatio="none" 
     <path opacity=".66" stroke-width=".55" d="M7 13q0-6 6-6.4Q90 6 167 7q6 .5 6 6T167 19q-75 .8-154 0Q7 19 7 13Z"/>
   </g>
 </svg>`;
-const slider=(id,name,max,value=0,min=0)=>`<input id="${id}" aria-label="${name}" type="range" min="${min}" max="${max}" value="${value}"><output for="${id}"></output>${scale}`;
-const tabs=[['mix','配色'],['beam','灯り'],['journal','調合帳']];
-const rangeRow=(id,name,mark,max)=>`<label class="tune"><span>${icon(mark)}${name}</span>${slider(id,name,max)}</label>`;
+const slider=(id,name,max,value=0,min=0)=>`<input id="${id}" ${name?'data-label="'+name+'"':''} type="range" min="${min}" max="${max}" value="${value}"><output for="${id}"></output>${scale}`;
+const tabs=[['mix','colors'],['beam','beam'],['journal','journal']];
+const rangeRow=(id,name,mark,max)=>`<label class="tune"><span>${icon(mark)}<span data-text="${name}"></span></span>${slider(id,name,max)}</label>`;
 
 export const cabinet=`
   <svg aria-hidden="true" class="pigment"><defs>
@@ -123,47 +123,47 @@ export const cabinet=`
     </filter>
   </defs></svg>
   ${shelf}
-  <div class="rails" role="group" aria-label="宝石の手帖">
-    <button id="rewind" aria-label="ひとつ戻す" title="ひとつ戻す">${icon('undo')}</button>
-    ${tabs.map(([id,title])=>`<button data-panel="${id}" aria-controls="${id}">${ribbon}<span>${title}</span></button>`).join('')}
-    <button id="dice" aria-label="おまかせで調合" title="おまかせで調合">${icon('dice')}</button>
+  <div class="rails" role="group" data-label="book">
+    <button id="rewind" data-label="undo" data-tip="undo">${icon('undo')}</button>
+    ${tabs.map(([id,title])=>`<button data-panel="${id}" aria-controls="${id}">${ribbon}<span data-text="${title}"></span></button>`).join('')}
+    <button id="dice" data-label="random" data-tip="random">${icon('dice')}</button>
   </div>
   <div class="casebody">
-    <section id="mix" aria-label="ダイヤの配色">
+    <section id="mix" data-label="palette">
       <div class="annotation">
         ${jewel('#e7e8ff',3)}<b id="stoneCount"></b>
-        <button id="resetSize" aria-label="大きさを原寸の100%に戻す">${icon('rotate')}原寸に戻す</button>
+        <button id="resetSize" data-label="resetSize">${icon('rotate')}<span data-text="resize"></span></button>
       </div>
       <label class="tune sizing">
-        <span>${icon('ruler')}大きさ</span>
-        ${slider('size','大きさ',sizeRange.max,sizeRange.initial,sizeRange.min)}
+        <span>${icon('ruler')}<span data-text="size"></span></span>
+        ${slider('size','size',sizeRange.max,sizeRange.initial,sizeRange.min)}
       </label>
-      ${[0,1,2,3].map(i=>`<div class="tune"><button class="stone" data-edit="${i}"></button>${slider('part'+i,'色の割合',100)}</div>`).join('')}
+      ${[0,1,2,3].map(i=>`<div class="tune"><button class="stone" data-edit="${i}"></button>${slider('part'+i,null,100)}</div>`).join('')}
     </section>
-    <section id="choose" aria-label="色とカットを選ぶ" hidden>
+    <section id="choose" data-label="edit" hidden>
       <div class="choose-head">
-        <button id="paletteBack">${icon('back')}配色</button><span id="choice"></span>
-        <label id="tint"><i></i>色を作る<input type="color" id="paint" aria-label="好きな色を作る"></label>
+        <button id="paletteBack">${icon('back')}<span data-text="colors"></span></button><span id="choice"></span>
+        <label id="tint"><i></i><span data-text="paint"></span><input type="color" id="paint" data-label="paint"></label>
       </div>
-      <div class="inventory">${shades.map(([name,color],i)=>`<button data-id="${i}" title="${name}を選ぶ">${jewel(color)}${name}</button>`).join('')}</div>
-      <div class="toolrow"><span>カット</span>${cuts.map((name,i)=>`<button data-cut="${i}">${icon(['mix','round','step'][i])}${name}</button>`).join('')}</div>
+      <div class="inventory">${shades.map((color,i)=>`<button data-id="${i}" data-tip="shades.${i}">${jewel(color)}<span data-text="shades.${i}"></span></button>`).join('')}</div>
+      <div class="toolrow"><span data-text="cut"></span>${cuts.map((name,i)=>`<button data-cut="${i}">${icon(name)}<span data-text="cuts.${i}"></span></button>`).join('')}</div>
     </section>
-    <section id="beam" aria-label="宝石を照らす光" hidden>
-      <div class="emitters">${lights.map((name,i)=>`<button data-source="${i}">${icon(['window','sun','spot'][i])}${name}</button>`).join('')}</div>
-      ${rangeRow('power','明るさ','sun',100)}
-      ${rangeRow('angle','方位','azimuth',360)}
-      ${rangeRow('elevation','仰角','height',90)}
+    <section id="beam" data-label="beam" hidden>
+      <div class="emitters">${lights.map((name,i)=>`<button data-source="${i}">${icon(name)}<span data-text="sources.${i}"></span></button>`).join('')}</div>
+      ${rangeRow('power','power','sun',100)}
+      ${rangeRow('angle','angle','azimuth',360)}
+      ${rangeRow('elevation','elevation','height',90)}
       <div class="foot">
-        <button id="sweep">${icon('rotate')}<span>光を回す</span></button>
-        <button id="findGlint" title="次にダイヤがきらめく角度を探す">${icon('glint')}<span>輝きを探す</span></button>
+        <button id="sweep">${icon('rotate')}<span data-text="sweep"></span></button>
+        <button id="findGlint" data-tip="findHint">${icon('glint')}<span data-text="find"></span></button>
         <span id="lampInfo" hidden></span>
-        <button id="resetLight">${icon('undo')}戻す</button>
+        <button id="resetLight">${icon('undo')}<span data-text="reset"></span></button>
       </div>
     </section>
-    <section id="journal" aria-label="調合帳" hidden>
+    <section id="journal" data-label="journal" hidden>
       <form id="saveRecipe">
-        ${icon('feather')}<input id="recipeName" placeholder="この配色に名前をつける" maxlength="16" aria-label="調合の名前" autocomplete="off">
-        <button type="submit">${icon('plus')}記す</button>
+        ${icon('feather')}<input id="recipeName" data-placeholder="placeholder" maxlength="16" data-label="recipe" autocomplete="off">
+        <button type="submit">${icon('plus')}<span data-text="save"></span></button>
       </form>
       <div id="pages"></div>
     </section>

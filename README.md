@@ -1,24 +1,30 @@
-# 竜の宝石碗 · 恶龙的宝石碗
+# 恶龙的宝石碗 · 竜の宝石碗 · Dragon’s Gem Bowl
 
-**[点这里玩 · ブラウザで遊ぶ](https://hanasakimishio.github.io/dragons-gem-bowl/)**
+**[点这里玩 · ブラウザで遊ぶ · Play in your browser](https://hanasakimishio.github.io/dragons-gem-bowl/)**
 
 把手指伸进一碗彩钻，慢慢拨一圈。再转一转光，看看哪一颗会先闪出彩虹。
 
-![竜の翼の器に入った桜色、薄藤、氷色のダイヤと調合の手帖](./preview.jpg)
-
-## 遊び方
-
-指やマウスでダイヤをかき混ぜてみてください。菱形のつまみで角度を変えられます。
-乳鉢を押すと手帖が開きます。色やカットを選び、灯りを回して、お気に入りの組み合わせを「調合帳」に残しましょう。
+![龙翼碗里的彩钻与配色手帖](./preview.jpg)
 
 ## 怎么玩
+
+初次打开是简体中文。点左上角的地球可以切换到日本語或 English。
 
 - 在碗里拖动手指或鼠标，听钻石相碰的声音。拖动菱形滑块改变视角，点右边的碗回到 42°。
 - 点下方的研钵打开手帖。顶端有五款碗，试试看冰川纹和冰裂纹有什么不同。
 - 在「配色」里点颜色名可以换色和切工，拖动滑块改变颗粒大小或各色比例。想碰运气就掷骰子。
-- 在「灯り」里选光源、转动光线。在「調合帳」里给喜欢的配方起名、保存或删除。
+- 在「光线」里选光源、转动光线，点「寻找火彩」试试。在「配方本」里给喜欢的配方起名、保存或删除。
 
-界面为日文。选碗和配方只保存在当前浏览器的本地存储里。清除网站数据会清空这些记录。
+语言、选碗和配方只保存在当前浏览器的本地存储里。清除网站数据会清空这些记录。
+
+## 遊び方
+
+左上の地球マークで「日本語」を選べます。指やマウスでダイヤをかき混ぜてみてください。菱形のつまみで角度を変えられます。
+乳鉢を押すと手帖が開きます。色やカットを選び、灯りを回して、お気に入りの組み合わせを「調合帳」に残しましょう。
+
+## How to play
+
+Select **English** from the globe at the top left. Drag through the diamonds to hear them click. Move the diamond slider to change the viewing angle. The mortar opens the workshop, where you can switch bowls, mix colors, choose cuts and rotate the light. Try **Find fire** to catch a flash. Recipes stay in this browser.
 
 ## 本地运行和部署
 
@@ -33,13 +39,13 @@ python3 -m http.server 8080 --bind 127.0.0.1
 部署到自己的前端时，保留文件的相对路径，把完整目录放到静态站点即可。举例来说，文件放在站点的 `/dragons-gem-bowl/` 下时，可以这样嵌入。
 
 ```html
-<iframe src="/dragons-gem-bowl/" title="竜の宝石碗"
+<iframe src="/dragons-gem-bowl/" title="恶龙的宝石碗"
         style="width:100%;height:85dvh;border:0" loading="lazy"></iframe>
 ```
 
-想动手改一改，可以从 [配色、大小和比例](./gem-mix.js)、[预设配方](./jeweller/workshop.js) 或 [窗光与烛光](./lighting.js) 开始。
+三种界面语言的文案见 [language.js](./jeweller/language.js)，授权页的说明见 [credits.html](./credits.html)。想动手改一改，可以从 [配色、大小和比例](./gem-mix.js)、[预设配方](./jeweller/workshop.js) 或 [窗光与烛光](./lighting.js) 开始。
 
-修改配方或堆叠逻辑后，可以用 Node.js 24 运行 `node --test tests/bowl.test.mjs`，检查比例、存档和碗的边界。
+修改配方或堆叠逻辑后，可以用 Node.js 24 运行 `node --test tests/*.test.mjs`，检查翻译、比例、存档和碗的边界。
 
 ## 许可与致谢
 

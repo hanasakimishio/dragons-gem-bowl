@@ -5,14 +5,13 @@ export const validSize=value=>Number.isInteger(value)&&value>=sizeRange.min&&val
 // Keep the bowl full as all three dimensions of each stone change together.
 export const gemCount=size=>Math.round(total*(100/size)**3);
 export const shades=[
-  ['無色','#ffffff'],['桜色','#ffc4d8'],['薄藤','#d6c0f8'],['氷色','#bde6fd'],
-  ['月白','#fff7fa'],['宵藍','#829ee9'],['薄荷','#74d6b4'],['若梨','#cedf86'],
-  ['蜜色','#ffde93'],['杏色','#ffbba2'],['薔薇','#ed819b'],['紅藤','#df98d0']
+  '#ffffff','#ffc4d8','#d6c0f8','#bde6fd','#fff7fa','#829ee9',
+  '#74d6b4','#cedf86','#ffde93','#ffbba2','#ed819b','#df98d0'
 ];
-export const cuts=['ミックス','ラウンド','ステップ'];
-export const lights=['窓の光','直射光','スポット'];
+export const cuts=['mix','round','step'];
+export const lights=['window','sun','spot'];
 export function palette(ids,weights,cut=1){
-  return {weights,stones:ids.map(id=>({color:shades[id][1],cut}))};
+  return {weights,stones:ids.map(id=>({color:shades[id],cut}))};
 }
 export const defaults=()=>({
   ...palette([0,1,2,3],[28,29,24,19]),
