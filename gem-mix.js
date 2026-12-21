@@ -14,7 +14,7 @@ export function palette(ids,weights,cut=1){
   return {weights,stones:ids.map(id=>({color:shades[id],cut}))};
 }
 export const defaults=()=>({
-  ...palette([0,1,2,3],[28,29,24,19]),
+  ...palette([0,1,2,3],[100,0,0,0]),
   light:2,power:75,angle:36,elevation:52,size:sizeRange.initial
 });
 const inRange=(x,limit)=>Number.isInteger(x)&&x>=0&&x<=limit;

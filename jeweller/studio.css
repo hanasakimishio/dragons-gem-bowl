@@ -11,6 +11,19 @@ body.view-gems{
 }
 #gl{display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 #gl:active{cursor:grabbing}
+/* Enlarged facets reach behind the controls. Keep the ruler legible and
+   leave the centre clear while retaining the crest's layout measurements. */
+#stage.zoomed .bowl-crest{opacity:0}
+.view-gems:not(.mixing) #benchbar::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,#10192d9e,transparent 12%),
+    linear-gradient(to top,#101427ec,#121a30d9 calc(15% + 34px),transparent calc(15% + 91px));
+}
+.view-gems:not(.mixing) .zoomed #benchbar::before{opacity:1}
+.mixing .zoomed .gilt-frame{background:#131c32e6}
+@media(prefers-reduced-motion:no-preference){
+  #benchbar::before,.bowl-crest{transition:opacity .16s ease-out}
+}
 #notice, noscript, #guide{
   box-sizing:border-box;width:min(90vw,366px);padding:23px 26px;
   font:500 15px/1.85 var(--hand);color:#4a3026;border:1px solid #784b30;border-radius:16px;

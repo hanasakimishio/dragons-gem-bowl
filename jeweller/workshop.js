@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {adjust,defaults,gemCount,lights,palette,readMix,shades,sizeRange} from '../gem-mix.js';
+import {adjust,defaults,gemCount,lights,palette,readMix,shades,sizeRange} from '../gem-mix.js?v=3';
 import {cabinet,faces,icon,jewel} from './cabinet.js';
-import {locale,words as t,say} from './language.js';
+import {locale,words as t,say} from './language.js?v=3';
 
 const key='dragons-gem-bowl.recipes.v1';
 function recipe(ids,weights,light,angle,cut=1){
   return {...defaults(),...palette(ids,weights,cut),light,angle};
 }
 const presets=[
-  {id:'hoard',mix:defaults()},
+  {id:'white',mix:defaults()},
+  {id:'hoard',mix:recipe([0,1,2,3],[28,29,24,19],2,36)},
   {id:'moon',mix:recipe([4,1,2,3],[23,34,33,10],0,36,0)},
   {id:'candy',mix:recipe([0,1,2,8],[35,28,22,15],2,36)}
 ];

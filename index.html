@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#181827">
-  <meta name="description" content="把手伸进一碗彩钻，听听钻石的声音，调出自己的配色。">
+  <meta name="description" content="拨一拨满碗白钻，听听钻石的声音，再调一碗自己的颜色。">
   <title data-text="title">恶龙的宝石碗</title>
   <link rel="icon" type="image/svg+xml" href="./jeweller/crest.svg">
-  <link rel="modulepreload" href="./jeweller/language.js">
+  <link rel="modulepreload" href="./jeweller/language.js?v=3">
   <link rel="modulepreload" href="./vendor/three.module.js">
-  <link rel="modulepreload" href="./studio.js?v=audio2">
+  <link rel="modulepreload" href="./studio.js?v=3">
   <link rel="license" href="./LICENSE">
   <link rel="stylesheet" href="./jeweller/workshop.css">
-  <link rel="stylesheet" href="./jeweller/studio.css">
+  <link rel="stylesheet" href="./jeweller/studio.css?v=3">
 </head>
 <body class="view-gems">
 <main id="alcove" data-label="title">
@@ -104,7 +104,7 @@
   }else{
     let lang;
     try {
-      lang=await import('./jeweller/language.js');
+      lang=await import('./jeweller/language.js?v=3');
       let studio;
       lang.languagePicker(()=>{
         const {words,locale}=lang;
@@ -113,7 +113,7 @@
         document.getElementById('credits').search='lang='+locale;
         studio?.translate();
       });
-      studio=await import('./studio.js?v=audio2');
+      studio=await import('./studio.js?v=3');
     } catch(error) {
       console.error(error);
       notice.dataset.text='loadError';

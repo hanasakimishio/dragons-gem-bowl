@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import * as THREE from './vendor/three.module.js';
-import {makeGemBowl} from './gem-bowl.js?v=audio2';
+import {makeGemBowl} from './gem-bowl.js?v=3';
 import {skylight} from './lighting.js';
 import {velour} from './jeweller/velour.js';
-import {createWorkshop} from './jeweller/workshop.js';
+import {createWorkshop} from './jeweller/workshop.js?v=3';
+import {bowlGestures} from './jeweller/gestures.js';
 
-import {words,translate as localize,say} from './jeweller/language.js';
+import {words,translate as localize,say} from './jeweller/language.js?v=3';
 
 export let translate=()=>{};
 
@@ -39,31 +40,19 @@ function start() {
   let selected=0, night=false, audible=true, dirty=true;
 
   const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
-  let finger=null;
   function point(event){
     const box=canvas.getBoundingClientRect();
     ndc.set((event.clientX-box.left)*2/box.width-1,1-(event.clientY-box.top)*2/box.height);
     ray.setFromCamera(ndc,camera);
     return ray;
   }
-  function liftFinger(event){
-    if(finger===null || (event?.pointerId!=null && event.pointerId!==finger))return;
-    const released=finger;
-    finger=null;
-    if(canvas.hasPointerCapture(released))canvas.releasePointerCapture(released);
-    bowl.release(event?.type==='pointerup');
-  }
-  canvas.addEventListener('pointerdown',event=>{
-    if(finger!==null||!event.isPrimary||event.button!==0||!bowl.finger(point(event),true))return;
-    finger=event.pointerId;
-    canvas.setPointerCapture(finger);
+  const gestures=bowlGestures(canvas,bowl,point,(w,h,zoom,x,y)=>{
+    camera.zoom=zoom;
+    camera.setViewOffset(w,h,x,y,w,h);
+    stage.classList.toggle('zoomed',zoom>1);
+    dirty=true;
   });
-  canvas.addEventListener('pointermove',event=>{
-    if(event.pointerId===finger)bowl.finger(point(event),false);
-  });
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])
-    canvas.addEventListener(name,liftFinger);
-  window.addEventListener('blur',liftFinger);
+  window.addEventListener('blur',gestures.cancel);
 
   function labelBowl(i) {
     const current=bowls[i], next=bowls[(i+1)%bowls.length];
@@ -109,7 +98,6 @@ function start() {
     const shot=bowl.shot(tilt);
     const {t,turn}=shot, w=canvas.clientWidth, h=canvas.clientHeight;
     if(!w||!h)return;
-    liftFinger();
     const ratio=renderer.getPixelRatio();
     const resized=canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio);
     if(resized)renderer.setSize(w,h,false);
@@ -131,9 +119,8 @@ function start() {
     const mid=(upper+lower-h)/(2*w);
     const offsetY=w*((.078-.056*t)*fit-mid);
     camera.fov=360/Math.PI*Math.atan(halfWidth/camera.aspect);
-    camera.setViewOffset(w,h,0,offsetY,w,h);
+    gestures.frame(w,h,offsetY,w*fit);
     camera.updateMatrixWorld(true);
-    dirty=true;
     if(resized)draw();
   }
   function draw() {
@@ -160,7 +147,11 @@ function start() {
     workshop.translate();
   };
   angle.oninput=reframe;
-  for(const b of looks)b.onclick=()=>{angle.value=b.dataset.look==='top'?normal:side;reframe();};
+  for(const b of looks)b.onclick=()=>{
+    gestures.reset();
+    angle.value=b.dataset.look==='top'?normal:side;
+    reframe();
+  };
   blend.onclick=event=>{mix(true);if(!event.detail)swap.focus({preventScroll:true});};
   closeTray.onclick=event=>{mix(false);if(!event.detail)blend.focus({preventScroll:true});};
   help.onclick=()=>guide.showModal();
@@ -185,7 +176,7 @@ function start() {
     handle=requestAnimationFrame(frame);
   }
   function leaveBowl(){
-    liftFinger();
+    gestures.cancel();
     bowl.pauseSound();
   }
   window.addEventListener('pagehide',leaveBowl);

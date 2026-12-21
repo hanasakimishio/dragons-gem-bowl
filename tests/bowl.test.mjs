@@ -4,8 +4,17 @@ import assert from 'node:assert/strict';
 import { adjust, apportion, defaults, gemCount, makeMixer, readMix, sizeRange } from '../gem-mix.js';
 import { gemPile, inside, sides } from '../gem-pile.js';
 
+test('a fresh bowl is all white with the other shades ready to mix', () => {
+  const mix=defaults();
+  assert.deepEqual(mix.weights,[100,0,0,0]);
+  assert.equal(mix.stones[0].color,'#ffffff');
+  assert.equal(mix.size,73);
+  assert.deepEqual(adjust(mix.weights,1,25),[75,25,0,0]);
+  assert.deepEqual(readMix({...mix,weights:[28,29,24,19]}).weights,[28,29,24,19]);
+});
+
 test('moving one slider keeps four whole percentages adding up to 100', () => {
-  for (const current of [defaults().weights, [0, 0, 0, 100]]) {
+  for (const current of [defaults().weights, [28,29,24,19], [0, 0, 0, 100]]) {
     for (let slot = 0; slot < 4; slot++) {
       for (let value = 0; value <= 100; value++) {
         const next = adjust(current, slot, value);
@@ -20,7 +29,7 @@ test('moving one slider keeps four whole percentages adding up to 100', () => {
 test('each diamond gets exactly one shade, including in single-colour recipes', () => {
   const stones = Array.from({length: 17}, (_, i) => ({tint: i / 17}));
   const mix = makeMixer(stones);
-  for (const weights of [defaults().weights, [0, 0, 100, 0], [0, 50, 50, 0]]) {
+  for (const weights of [defaults().weights, [28,29,24,19], [0, 0, 100, 0], [0, 50, 50, 0]]) {
     mix(weights);
     const actual = [0, 0, 0, 0];
     for (const stone of stones) actual[stone.slot]++;

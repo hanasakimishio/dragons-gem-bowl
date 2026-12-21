@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {shades,cuts,lights,sizeRange} from '../gem-mix.js';
+import {shades,cuts,lights,sizeRange} from '../gem-mix.js?v=3';
 
 const marks={
   bowl:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',

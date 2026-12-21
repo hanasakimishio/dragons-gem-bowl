@@ -26,7 +26,7 @@ test('each language covers the same controls, preset IDs and options', () => {
   const html=cabinet+['index.html','credits.html'].map(name=>readFileSync(new URL('../'+name,import.meta.url),'utf8')).join('');
   for(const words of Object.values(languages)){
     assert.deepEqual(Object.keys(words).sort(),Object.keys(languages.zh).sort());
-    assert.deepEqual(Object.keys(words.presets).sort(),['candy','hoard','moon']);
+    assert.deepEqual(Object.keys(words.presets).sort(),['candy','hoard','moon','white']);
     for(const [key,options] of [['shades',shades],['cuts',cuts],['sources',lights]]){
       assert.equal(words[key].length,options.length);
     }

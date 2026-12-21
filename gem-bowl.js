@@ -2,10 +2,10 @@
 import * as THREE from './vendor/three.module.js';
 import { tableReflection, ringRadius } from './gem-glare.js';
 import { gemPile, inside, sides } from './gem-pile.js';
-import { gemSound } from './gem-sound.js';
+import { gemSound } from './gem-sound.js?v=3';
 import { cutGlass } from './gem-crystal.js';
 import { velvetPad, deskLevel } from './gem-velvet.js';
-import {defaults, gemCount, makeMixer, sizeRange, validMix} from './gem-mix.js';
+import {defaults, gemCount, makeMixer, sizeRange, validMix} from './gem-mix.js?v=3';
 
 const V=THREE.Vector3, TAU=Math.PI*2;
 function surface(vertices,data){
@@ -540,14 +540,16 @@ function refraction(U,mesh,glass,phone){
       if(plate){plate.visible=false;mesh.material.visible=true;}
       U.phase.value=-1;lastCamera='';lastSky=-1;return;
     }
-    // The bowl fits in a square in the centre of the portrait view.
-    // No need to keep four full-height textures on a phone.
+    // At normal scale the pile fits in the central square. At a closer
+    // zoom, cover the full view without stretching the facets vertically.
+    const fullFrame=moving||camera.zoom>1;
     const width=Math.min(768,Math.max(512,renderer.domElement.width));
     // The gilt mount is in the desk capture. Switching vessels changes
     // the background seen through every facet, even with a stationary eye.
     const key=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.fov,camera.aspect,
-      camera.projectionMatrix.elements[9],moving,width,glass.children[0].id].join(',');
-    const height=width;
+      camera.zoom,camera.projectionMatrix.elements[8],camera.projectionMatrix.elements[9],
+      fullFrame,width,glass.children[0].id].join(',');
+    const height=fullFrame ? Math.min(1152,Math.round(width/camera.aspect)) : width;
     const night=U.uNight.value,candle=U.uCandle.value.w>.01;
     const open=U.uWinOpen.value;
     const probeChanged=lastSky<0||(night!==lastSky&&(night===0||night===1))||
@@ -605,15 +607,13 @@ function refraction(U,mesh,glass,phone){
         lastSky=night;lastOpen=open;
       }
       if(backdrop){
-        // A moving bowl can leave the central square. Cover the whole view
-        // in the same textures until the camera settles on the bowl.
         square.copy(camera,false);
-        U.crop.value=moving ? 1 : 1/camera.aspect;
-        if(!moving){
+        U.crop.value=fullFrame ? 1 : 1/camera.aspect;
+        if(!fullFrame){
           square.aspect=1;
           square.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect));
           const view=camera.view;
-          if(view?.enabled)square.setViewOffset(view.width,view.width,0,view.offsetY,view.width,view.width);
+          if(view?.enabled)square.setViewOffset(view.width,view.width,view.offsetX,view.offsetY,view.width,view.width);
           else square.updateProjectionMatrix();
         }
         for(const t of [mask,room,under,front])t.setSize(width,height);
@@ -1053,11 +1053,14 @@ export function makeGemBowl(scene,uniforms,deskFrame,candle,phone=false){
   const top=new THREE.Spherical().setFromVector3(new V(.168,1.086-.293,.163));
   const spanSide=side.radius*Math.tan(74*Math.PI/360);
   const spanTop=top.radius*Math.tan(83*Math.PI/360);
-  function finger(ray,start){
+  function locate(ray,start){
     if(!ray.ray.intersectPlane(plane,hit))return false;
     root.worldToLocal(hit);
+    return !start||Math.hypot(hit.x,hit.z)<=.275;
+  }
+  function finger(ray,start){
+    if(!locate(ray,start))return false;
     const d=Math.hypot(hit.x,hit.z);
-    if(start&&d>.275)return false;
     const f=Math.min(1,.199/Math.max(.001,d));
     jewels.press(hit.x*f,hit.z*f);
     sound.sweep(hit.x*f,hit.z*f,start);
@@ -1097,8 +1100,13 @@ export function makeGemBowl(scene,uniforms,deskFrame,candle,phone=false){
       const targets=root.children.filter(m=>m.visible&&(m.renderOrder===0||m.renderOrder===3));
       return ray.intersectObjects(targets,true)[0]?.distance??Infinity;
     },
+    prime(ray){
+      if(!locate(ray,true))return false;
+      sound.wake();
+      return true;
+    },
     finger,
-    release(dropped){jewels.release();if(dropped)sound.finish();},
+    release(dropped){jewels.release();if(dropped)sound.finish();else sound.cancel();},
     sound:sound.enable,pauseSound:sound.pause,
     setMix:jewels.setMix,glintAt:jewels.glintAt,
     mount(stage){

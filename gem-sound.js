@@ -107,7 +107,8 @@ export function gemSound(env=globalThis){
     source.start(Math.max(when,ctx.currentTime),.2*(group*4+take),.2);
   }
   return {
-    preload,pause,
+    preload,pause,wake,
+    cancel(){held=false;pending=null;},
     enable(on){
       if(enabled===on)return;
       enabled=on;

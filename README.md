@@ -2,15 +2,16 @@
 
 **[点这里玩 · ブラウザで遊ぶ · Play in your browser](https://hanasakimishio.github.io/dragons-gem-bowl/)**
 
-把手指伸进一碗彩钻，慢慢拨一圈。再转一转光，看看哪一颗会先闪出彩虹。
+把手指伸进一碗白钻，慢慢拨一圈。再转一转光，看看哪一颗会先闪出彩虹。
 
-![龙翼碗里的彩钻与配色手帖](./preview.jpg)
+![龙翼碗里的白钻与配色手帖](./preview.jpg)
 
 ## 怎么玩
 
-初次打开是简体中文。点左上角的地球可以切换到日本語或 English。
+初次打开是简体中文，碗里全是白钻。想试试原来的彩钻，去「配方本」里选「恶龙私藏」。下次打开会接着用你上次的配色。点左上角的地球可以切换到日本語或 English。
 
-- 在碗里拖动手指或鼠标，听钻石相碰的声音。拖动菱形滑块改变视角，点右边的碗回到 42°。
+- 单指或鼠标拨动钻石，听钻石相碰的声音。双指张开最多放大到 3 倍，平移两指看细节，捏合就能缩小。
+- 拖动菱形滑块改变视角。点两端的小碗都能回到全景，左边是 10°，右边是 42°。
 - 点小喇叭可以静音。重新打开时会响一声，方便试听。切回页面后，再拨一下钻石就能继续听。
 - 点下方的研钵打开手帖。顶端有五款碗，试试看冰川纹和冰裂纹有什么不同。
 - 在「配色」里点颜色名可以换色和切工，拖动滑块改变颗粒大小或各色比例。想碰运气就掷骰子。
@@ -20,13 +21,16 @@
 
 ## 遊び方
 
-左上の地球マークで「日本語」を選べます。指やマウスでダイヤをかき混ぜてみてください。菱形のつまみで角度を変えられます。
+左上の地球マークで「日本語」を選べます。最初はホワイトダイヤの器です。以前の配色は「調合帳」の「竜のとっておき」から選べます。
+指1本かマウスでダイヤをかき混ぜてみてください。指2本で最大3倍まで拡大でき、そのまま見たい場所に移動できます。菱形のつまみで角度を変え、左右どちらかの器を押すと全体が見えます。
 スピーカーのマークで音を消せます。音をオンに戻すと、カチッと一度鳴ります。ページに戻ったら、もう一度ダイヤに触れてみてください。
 乳鉢を押すと手帖が開きます。色やカットを選び、灯りを回して、お気に入りの組み合わせを「調合帳」に残しましょう。
 
 ## How to play
 
-Select **English** from the globe at the top left. Drag through the diamonds to hear them click. Move the diamond slider to change the viewing angle. The mortar opens the workshop, where you can switch bowls, mix colors, choose cuts and rotate the light. Try **Find fire** to catch a flash. Recipes stay in this browser.
+Select **English** from the globe at the top left. Your first bowl is full of white diamonds. For the original colors, choose **Dragon’s Hoard** in **Recipes**. Drag with one finger or a mouse to hear the diamonds click. Use two fingers to zoom up to 3× and pan. Move the diamond slider to change the angle, or tap either bowl beside it to return to the full view.
+
+The mortar opens the workshop, where you can switch bowls, mix colors, choose cuts and rotate the light. Try **Find fire** to catch a flash. Recipes stay in this browser.
 
 Tap the speaker to mute. Turn it back on to hear a single click. When you return to the page, touch the diamonds to resume.
 
@@ -49,7 +53,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 三种界面语言的文案见 [language.js](./jeweller/language.js)，授权页的说明见 [credits.html](./credits.html)。想动手改一改，可以从 [配色、大小和比例](./gem-mix.js)、[预设配方](./jeweller/workshop.js) 或 [窗光与烛光](./lighting.js) 开始。
 
-可以用 Node.js 24 运行 `node --test tests/*.test.mjs`，检查翻译、比例、存档、碗的边界和声音恢复逻辑。
+可以用 Node.js 24 运行 `node --test tests/*.test.mjs`，检查翻译、比例、存档、碗的边界、双指手势和声音恢复逻辑。
 
 ## 许可与致谢
 

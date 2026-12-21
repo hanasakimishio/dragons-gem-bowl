@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {gemCount,sizeRange,total,validSize} from "./gem-mix.js";
+import {gemCount,sizeRange,total,validSize} from "./gem-mix.js?v=3";
 
 // Metres in the bowl's local frame. The cut bowl widens from its heavy foot
 // to the lip. Each side of the profile gives a plane in (radius, height).
