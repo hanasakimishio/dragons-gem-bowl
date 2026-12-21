@@ -1,4 +1,4 @@
-# 恶龙的宝石碗 · 竜の宝石碗 · Dragon’s Gem Bowl
+# 恶龙的宝石碗 · 竜のダイヤボウル · Dragon’s Gem Bowl
 
 **[点这里玩 · ブラウザで遊ぶ · Play in your browser](https://hanasakimishio.github.io/dragons-gem-bowl/)**
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import {adjust,defaults,gemCount,lights,palette,readMix,shades,sizeRange} from '../gem-mix.js?v=3';
 import {cabinet,faces,icon,jewel} from './cabinet.js';
-import {locale,words as t,say} from './language.js?v=3';
+import {locale,words as t,say} from './language.js?v=4';
 
 const key='dragons-gem-bowl.recipes.v1';
 function recipe(ids,weights,light,angle,cut=1){

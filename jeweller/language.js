@@ -27,10 +27,10 @@ export const languages = {
     remember:'把喜欢的配色存进「配方本」。配方只保存在当前浏览器，清除网站数据后会消失。'
   },
   ja: {
-    lang:'ja', language:'言語を選ぶ', title:'竜の宝石碗', description:'指でダイヤをかき混ぜて、色と光を調合する小さな宝石工房。',
+    lang:'ja', language:'言語を選ぶ', title:'竜のダイヤボウル', description:'ボウルいっぱいのダイヤを指でかき混ぜて、色も光も自分好みに。',
     help:'遊び方とクレジット', close:'閉じる', stir:'指1本でダイヤをかき混ぜ、2本で拡大・縮小や移動', views:'見る角度',
     side:'横から見る、10度', top:'上から見る、42度', tilt:'見下ろす角度', degrees:n=>n+' 度',
-    sound:'宝石が触れ合う音', soundSource:'小石の録音とミックス', night:'夜にする', day:'昼にする', blend:'宝石を調合する',
+    sound:'ダイヤが触れ合う音', soundSource:'小石の録音とミックス', night:'夜にする', day:'昼にする', blend:'ダイヤを調合する',
     book:'調合の手帖', closeTray:'調合の手帖を閉じる', vessel:'器を選ぶ', next:name=>name+'に替える',
     current:(name,next)=>'今の器は'+name+'。'+next, bowls:['竜の翼','氷晶','氷河','氷裂紋','星菱'],
     undo:'ひとつ戻す', random:'おまかせで調合', colors:'配色', beam:'灯り', journal:'調合帳',
@@ -44,7 +44,7 @@ export const languages = {
     noGlint:'仰角を変えるか、ダイヤを少し動かしてみてね。', placeholder:'この配色に名前をつける', recipe:'調合の名前', save:'記す',
     presets:{white:'ホワイトダイヤ',hoard:'竜のとっておき',moon:'桜と月明かり',candy:'星屑糖'}, favorite:'お気に入り',
     empty:'好きな配色ができたら、ここに記しておこう。', remove:'調合帳から削除', removed:'削除しました。「ひとつ戻す」で元に戻せます。', saved:'このブラウザの調合帳に記しました。',
-    storageError:'保存できませんでした。このまま調合は続けられます。', loading:'宝石を並べています…', restoring:'描画を再開しています…',
+    storageError:'保存できませんでした。このまま調合は続けられます。', loading:'ダイヤを並べています…', restoring:'描画を再開しています…',
     fileError:'ローカルで遊ぶには、README に従って HTTP サーバーを起動してください。', loadError:'読み込みに失敗しました。接続を確認して、もう一度お試しください。',
     webglError:'WebGL 2 に対応したブラウザで、ページを再読み込みしてください。', source:'ソースコード', credits:'素材とライセンス', warranty:'無保証',
     intro:'指1本かマウスでダイヤをかき混ぜて、音の違いを楽しんでください。指2本を広げると拡大、つまむと縮小。2本一緒に動かすと見たい場所に移れます。',

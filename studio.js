@@ -3,10 +3,10 @@ import * as THREE from './vendor/three.module.js';
 import {makeGemBowl} from './gem-bowl.js?v=3';
 import {skylight} from './lighting.js';
 import {velour} from './jeweller/velour.js';
-import {createWorkshop} from './jeweller/workshop.js?v=3';
+import {createWorkshop} from './jeweller/workshop.js?v=4';
 import {bowlGestures} from './jeweller/gestures.js';
 
-import {words,translate as localize,say} from './jeweller/language.js?v=3';
+import {words,translate as localize,say} from './jeweller/language.js?v=4';
 
 export let translate=()=>{};
 

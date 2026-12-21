@@ -8,9 +8,9 @@
   <meta name="description" content="拨一拨满碗白钻，听听钻石的声音，再调一碗自己的颜色。">
   <title data-text="title">恶龙的宝石碗</title>
   <link rel="icon" type="image/svg+xml" href="./jeweller/crest.svg">
-  <link rel="modulepreload" href="./jeweller/language.js?v=3">
+  <link rel="modulepreload" href="./jeweller/language.js?v=4">
   <link rel="modulepreload" href="./vendor/three.module.js">
-  <link rel="modulepreload" href="./studio.js?v=3">
+  <link rel="modulepreload" href="./studio.js?v=4">
   <link rel="license" href="./LICENSE">
   <link rel="stylesheet" href="./jeweller/workshop.css">
   <link rel="stylesheet" href="./jeweller/studio.css?v=3">
@@ -104,7 +104,7 @@
   }else{
     let lang;
     try {
-      lang=await import('./jeweller/language.js?v=3');
+      lang=await import('./jeweller/language.js?v=4');
       let studio;
       lang.languagePicker(()=>{
         const {words,locale}=lang;
@@ -113,7 +113,7 @@
         document.getElementById('credits').search='lang='+locale;
         studio?.translate();
       });
-      studio=await import('./studio.js?v=3');
+      studio=await import('./studio.js?v=4');
     } catch(error) {
       console.error(error);
       notice.dataset.text='loadError';

@@ -48,12 +48,12 @@
   </main>
   <footer><a href="./" id="play">去玩宝石碗</a></footer>
   <script type="module">
-    import {languagePicker,words,locale} from './jeweller/language.js';
+    import {languagePicker,languages,words,locale} from './jeweller/language.js?v=4';
     const copy={
       zh:Object.fromEntries(['licenseNote','render','edits','play'].map(id=>[id,document.getElementById(id).textContent])),
       ja:{
         licenseNote:'本作のオリジナル部分には上記のライセンスが適用されます。外部素材のライセンスは以下のとおりです。',
-        render:'光と描画', play:'竜の宝石碗で遊ぶ',
+        render:'光と描画', play:languages.ja.title+'で遊ぶ',
         edits:'Freesound の録音からそれぞれ 8 か所を切り出し、モノラルに変換しました。音域と音量を調整し、前後をフェードさせています。指の動きに合わせて音を選び、再生速度を少しずつ変えています。'
       },
       en:{
